@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مرتبات — صافي المرتب المصري ٢٠٢٦</title>
+<meta name="description" content="حاسبة مرتبات مصرية ٢٠٢٦: التأمينات ١١٪ على أجر الاشتراك، وضريبة كسب العمل على شرائح القانون ٩١ لسنة ٢٠٠٥ بعد تعديل ٢٠٢٤، وصافي كل موظف وكشف مرتبات للطباعة. أوفلاين والبيانات على جهازك.">
+<meta name="theme-color" content="#0a0f1e">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#0a0f1e; --card:#131c33; --card2:#182342; --line:#25324f;
+    --txt:#eef2ff; --muted:#9aa8c7; --accent:#4f8cff; --accent2:#22d3a5; --warn:#ffb020; --bad:#ff6b6b;
+    --r:18px;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    line-height:1.7; font-size:16px;
+    background-image:radial-gradient(900px 420px at 85% -10%,#1b2b57 0%,transparent 60%),radial-gradient(700px 400px at 5% 0%,#15314a 0%,transparent 55%);
+    background-repeat:no-repeat; min-height:100vh;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:20px 14px 48px}
+  header.top{display:flex;align-items:center;gap:12px;padding:4px 0 16px}
+  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#4f8cff,#22d3a5);display:grid;place-items:center;flex:0 0 auto}
+  .logo svg{width:26px;height:26px}
+  .brand{font-weight:800;font-size:19px}
+  .brand span{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+  h1{font-size:clamp(22px,5.4vw,30px);line-height:1.3;margin:4px 0 4px;font-weight:800}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .tabs{display:flex;gap:5px;background:#0c1426;border:1px solid var(--line);border-radius:14px;padding:5px;margin:0 0 16px;position:sticky;top:8px;z-index:20}
+  .tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:9px 4px;border-radius:10px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+  .panel{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 12px}
+  .panel h2{font-size:15.5px;margin:0 0 10px;font-weight:800}
+  .panel h3{font-size:13.5px;margin:16px 0 6px;font-weight:800;color:#c9d9ff}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 11px}
+  .stat .k{font-size:11.5px;color:var(--muted);display:block;line-height:1.4}
+  .stat .v{font-size:16.5px;font-weight:800;display:block;margin-top:2px;word-break:break-word}
+  .stat.net{border-color:#1f6b52;background:#10281f}
+  .stat.net .v{color:#8ef0cf}
+  label.lbl{display:block;font-size:12.5px;color:var(--muted);margin:0 2px 6px;font-weight:700}
+  .field{margin:0 0 10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  input,select{width:100%; background:#0c1426; border:1px solid var(--line); color:var(--txt); border-radius:12px; padding:11px 13px; font:inherit; font-size:15px; min-width:0}
+  input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,140,255,.16)}
+  input[type=number]{direction:ltr;text-align:left}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1px solid transparent;background:#17203a;color:var(--txt)}
+  .btn svg{width:16px;height:16px}
+  .btn.p{background:var(--accent);color:#fff;width:100%}
+  .btn.g{background:#14352a;border-color:#1f6b52;color:#8ef0cf}
+  .btn.s{background:#17203a;border-color:var(--line)}
+  .btn.x{background:#2b1220;border-color:#5e2233;color:#ffb3c4}
+  .btn.sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+  .row2{display:flex;gap:8px;flex-wrap:wrap}
+  .emp{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 9px;background:#0e1729}
+  .emp .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .emp .nm{font-weight:800;font-size:15px;line-height:1.4}
+  .emp .job{color:var(--muted);font-size:12px;font-weight:600}
+  .emp .net{font-weight:800;font-size:15px;color:#8ef0cf;white-space:nowrap}
+  .emp .lines{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .emp .lines span{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed #1c2740;padding:3px 0}
+  .emp .lines b{color:var(--txt);font-weight:700;direction:ltr}
+  .emp .acts{display:flex;gap:6px;margin:9px 0 0;flex-wrap:wrap}
+  .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:22px 10px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.tbl th{color:var(--muted);font-weight:700;font-size:11px;text-align:right;padding:7px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.tbl td{padding:8px 5px;border-bottom:1px solid #1c2740;vertical-align:top}
+  table.tbl td.n{direction:ltr;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.tbl tr.tot td{font-weight:800;border-top:1px solid var(--line);border-bottom:0;background:#0e1729}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .sheet-cards{display:block}
+  .sheet-table-wrap{display:none}
+  .tot-card{border:1px solid #1f6b52;background:#10281f;border-radius:14px;padding:11px 12px;margin:0 0 9px}
+  .tot-card .lines{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:6px 0 0;font-size:13px;color:var(--muted)}
+  .tot-card .lines span{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed #1c4034;padding:3px 0}
+  .tot-card .lines b{color:#8ef0cf;direction:ltr}
+  @media(min-width:560px){ .sheet-cards{display:none} .sheet-table-wrap{display:block} }
+  .help{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;font-size:13.2px;color:var(--muted);margin:12px 0 0}
+  .help b{color:var(--txt)}
+  .help ul,.help ol{margin:7px 0 0;padding-inline-start:18px}
+  .help li{margin:5px 0}
+  .help a{color:#9cc0ff}
+  .src{font-size:12.2px;line-height:1.9}
+  .src li{margin:6px 0}
+  .note{background:#241a09;border:1px solid #6b4a12;border-radius:14px;padding:10px 13px;font-size:12.8px;color:#ffd18a;margin:12px 0 0}
+  footer{margin-top:24px;text-align:center;color:#6c7a99;font-size:12.5px;line-height:1.9}
+  footer a{color:#9cc0ff;text-decoration:none}
+  .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;background:#22d3a5;color:#06231a;font-weight:800;font-size:13.5px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;text-align:center}
+  .toast.on{opacity:1}
+  .toast.err{background:#ff8a8a;color:#3a0a0a}
+  @media(max-width:400px){.stats{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}}
+  @media print{
+    body{background:#fff;color:#000}
+    .tabs,.btn,.help,.note,footer,.toast,header.top .logo,.no-print{display:none!important}
+    .sheet-cards{display:none!important}
+    .sheet-table-wrap{display:block!important;overflow:visible!important}
+    .panel{border:0;background:#fff;color:#000;padding:0;margin:0}
+    .wrap{padding:0;max-width:none}
+    h1{font-size:18px;margin:0 0 2px}
+    .lead{color:#333;font-size:12px;margin:0 0 10px}
+    table.tbl th,table.tbl td{border-color:#999;color:#000;font-size:10.5px}
+    table.tbl tr.tot td{background:#eee}
+    .print-title{display:block!important;font-weight:800;font-size:15px;margin:0 0 2px}
+  }
+  .print-title{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 6V4h10v2"/><circle cx="12" cy="12" r="2.2"/><path d="M12 14.2V17"/></svg>
+    </div>
+    <div class="brand">مرتبات<span>صافي المرتب المصري ٢٠٢٦</span></div>
+  </header>
+
+  <h1>مرتبات الموظفين وصافي كل واحد</h1>
+  <p class="lead">تدخل الموظفين والمرتب الأساسي والبدلات، والتطبيق يخصم التأمينات وضريبة كسب العمل على شرائح ٢٠٢٦ ويطلعلك صافي كل موظف وكشف مرتبات جاهز للطباعة. كله على جهازك.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="emps" aria-selected="true">الموظفين</button>
+    <button role="tab" data-tab="sheet" aria-selected="false">كشف المرتبات</button>
+    <button role="tab" data-tab="how" aria-selected="false">طريقة الحساب</button>
+  </div>
+
+  <!-- ============ الموظفين ============ -->
+  <section id="tab-emps">
+    <div class="stats">
+      <div class="stat"><span class="k">موظفين</span><span class="v" id="s-count">0</span></div>
+      <div class="stat"><span class="k">إجمالي المرتبات</span><span class="v" id="s-gross">0</span></div>
+      <div class="stat net"><span class="k">إجمالي الصافي</span><span class="v" id="s-net">0</span></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="form-title">موظف جديد</h2>
+      <form id="emp-form" autocomplete="off">
+        <div class="grid2">
+          <div class="field">
+            <label class="lbl" for="e-name">الاسم</label>
+            <input id="e-name" required placeholder="اسم الموظف">
+          </div>
+          <div class="field">
+            <label class="lbl" for="e-job">الوظيفة (اختياري)</label>
+            <input id="e-job" placeholder="محاسب / كاشير…">
+          </div>
+        </div>
+        <div class="grid3">
+          <div class="field">
+            <label class="lbl" for="e-basic">الأساسي</label>
+            <input id="e-basic" type="number" inputmode="decimal" step="any" min="0" value="0">
+          </div>
+          <div class="field">
+            <label class="lbl" for="e-allow">البدلات</label>
+            <input id="e-allow" type="number" inputmode="decimal" step="any" min="0" value="0">
+          </div>
+          <div class="field">
+            <label class="lbl" for="e-ded">خصم إضافي</label>
+            <input id="e-ded" type="number" inputmode="decimal" step="any" min="0" value="0">
+          </div>
+        </div>
+        <div class="row2">
+          <button class="btn p" type="submit" id="save-emp">أضف الموظف</button>
+          <button class="btn s" type="button" id="cancel-edit" style="display:none">إلغاء التعديل</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>الموظفين</h2>
+      <div id="emp-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ كشف المرتبات ============ -->
+  <section id="tab-sheet" hidden>
+    <div class="panel">
+      <div class="print-title" id="print-title"></div>
+      <h2 class="no-print">كشف مرتبات الشهر</h2>
+      <div class="grid2 no-print" style="margin:0 0 12px">
+        <div class="field" style="margin:0">
+          <label class="lbl" for="s-month">الشهر</label>
+          <select id="s-month"></select>
+        </div>
+        <div class="field" style="margin:0">
+          <label class="lbl" for="s-year">السنة</label>
+          <select id="s-year"></select>
+        </div>
+      </div>
+      <div class="field no-print">
+        <label class="lbl" for="s-company">اسم الشركة / المحل (يظهر على الكشف المطبوع)</label>
+        <input id="s-company" placeholder="مثال: مؤسسة الباز للتجارة">
+      </div>
+      <div class="scroll sheet-table-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>#</th><th>الاسم</th><th>أساسي</th><th>بدلات</th><th>الإجمالي</th>
+            <th>تأمينات ١١٪</th><th>الضريبة</th><th>خصم</th><th>الصافي</th>
+          </tr></thead>
+          <tbody id="sheet-body"></tbody>
+          <tfoot id="sheet-foot"></tfoot>
+        </table>
+      </div>
+      <div class="sheet-cards" id="sheet-cards"></div>
+      <div class="row2 no-print" style="margin-top:12px">
+        <button class="btn g" type="button" id="print-sheet">اطبع الكشف</button>
+        <button class="btn s" type="button" id="csv-sheet">نزّل CSV (إكسل)</button>
+      </div>
+      <p class="lead no-print" style="margin:12px 0 0;font-size:12.5px">الكشف تقديري على قواعد ٢٠٢٦. أي إعفاءات إضافية (تأمين على الحياة، علاج، …) أو تسوية سنوية بتتظبط في مسير المرتبات الفعلي.</p>
+    </div>
+  </section>
+
+  <!-- ============ طريقة الحساب ============ -->
+  <section id="tab-how" hidden>
+    <div class="panel">
+      <h2>الحساب بالخطوات</h2>
+      <ol class="help" style="margin-top:0">
+        <li><b>الإجمالي</b> = الأساسي + البدلات.</li>
+        <li><b>أجر الاشتراك التأميني</b> = الإجمالي، بس بين حد أدنى ٢٬٧٠٠ جنيه وحد أقصى ١٦٬٧٠٠ جنيه في ٢٠٢٦.</li>
+        <li><b>التأمينات (حصة العامل)</b> = ١١٪ × أجر الاشتراك.</li>
+        <li><b>الوعاء السنوي</b> = (الإجمالي − التأمينات) × ١٢ − الإعفاء الشخصي ٢٠٬٠٠٠ جنيه، ويُقرَّب لأقرب عشرة جنيهات أقل.</li>
+        <li><b>الضريبة السنوية</b> = شرائح المادة ٨ من قانون ٩١ لسنة ٢٠٠٥ بعد تعديل ٢٠٢٤ (الجدول تحت)، والشهري = السنوي ÷ ١٢.</li>
+        <li><b>الصافي</b> = الإجمالي − التأمينات − الضريبة − أي خصم إضافي.</li>
+      </ol>
+
+      <h3>شرائح ضريبة الدخل (سنوي، بعد الإعفاء)</h3>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>الشريحة السنوية</th><th>السعر</th></tr></thead>
+          <tbody>
+            <tr><td>أول ٤٠٬٠٠٠ جنيه</td><td class="n">0%</td></tr>
+            <tr><td>من ٤٠٬٠٠٠ إلى ٥٥٬٠٠٠</td><td class="n">10%</td></tr>
+            <tr><td>من ٥٥٬٠٠٠ إلى ٧٠٬٠٠٠</td><td class="n">15%</td></tr>
+            <tr><td>من ٧٠٬٠٠٠ إلى ٢٠٠٬٠٠٠</td><td class="n">20%</td></tr>
+            <tr><td>من ٢٠٠٬٠٠٠ إلى ٤٠٠٬٠٠٠</td><td class="n">22.5%</td></tr>
+            <tr><td>أكثر من ٤٠٠٬٠٠٠</td><td class="n">25%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lead" style="margin:10px 0 0;font-size:12.5px">ولو الوعاء السنوي تعدّى ٦٠٠٬٠٠٠ جنيه، القانون بيسقط الشريحة الصفرية (وأعلى منها لو زاد) على الدخل كله — التطبيق بيطبّق الجدول كامل بستة أعمدة زي نص المادة ٨.</p>
+
+      <h3>تحقق سريع (بيتحسب بنفس الكود)</h3>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>الإجمالي</th><th>تأمينات</th><th>ضريبة/شهر</th><th>الصافي</th></tr></thead>
+          <tbody id="verify-body"></tbody>
+        </table>
+      </div>
+
+      <h3>المصادر الرسمية</h3>
+      <ul class="help src" style="margin-top:0">
+        <li>قانون الضريبة على الدخل ٩١ لسنة ٢٠٠٥، المادتان ٨ و١٣ كما استبدلهما <b>القانون ٧ لسنة ٢٠٢٤</b> (الجريدة الرسمية، العدد ٧ مكرر «أ»، ٢١ فبراير ٢٠٢٤): الإعفاء الشخصي ٢٠٬٠٠٠ جنيه سنويًا والشرائح من ٠٪ لـ٢٥٪. <a href="https://www.investinegypt.gov.eg/Documents/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%207%20%D9%84%D8%B3%D9%86%D8%A9%202024.pdf" target="_blank" rel="noopener">نص القانون (PDF)</a></li>
+        <li><b>القانون ١٥١ لسنة ٢٠٢٦</b> (٢٨ يوليو ٢٠٢٦) عدّل قانون الضريبة على الدخل لكنه <b>لم يمسّ المادتين ٨ و١٣</b>، فالشرائح والإعفاء زي ما هما في ٢٠٢٦.</li>
+        <li>قانون التأمينات الاجتماعية والمعاشات <b>١٤٨ لسنة ٢٠١٩</b>: حصة العامل <b>١١٪</b> وحصة صاحب العمل <b>١٨٫٧٥٪</b> من أجر الاشتراك.</li>
+        <li>الهيئة القومية للتأمين الاجتماعي، إعلان <b>٣٠ نوفمبر ٢٠٢٥</b>: حدود أجر الاشتراك من ١/١/٢٠٢٦ هي <b>٢٬٧٠٠</b> جنيه حد أدنى و<b>١٦٬٧٠٠</b> جنيه حد أقصى. <a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" target="_blank" rel="noopener">الخبر على موقع الهيئة</a></li>
+        <li>مراجعة النسب والحدود: <a href="https://npiegypt.com/ar/articles/social-insurance/social-insurance-contribution-rates-egypt" target="_blank" rel="noopener">توزيع نسب التأمينات (أكتوبر ٢٠٢٦)</a> و<a href="https://npiegypt.com/ar/articles/tax-alerts/personal-income-tax-brackets-egypt" target="_blank" rel="noopener">شرائح ضريبة الدخل (سبتمبر ٢٠٢٦)</a>.</li>
+      </ul>
+      <div class="note">آخر مراجعة للأرقام: ٢١ ديسمبر ٢٠٢٦. من ١/١/٢٠٢٧ بتزيد نسبة تأمين الشيخوخة ١٪ مناصفة بين العامل وصاحب العمل، وحدود أجر الاشتراك بتبقى ٣٬٢٠٠ – ١٩٬٣٠٠ جنيه، فالتطبيق محتاج تحديث قبل كشف يناير ٢٠٢٧.</div>
+    </div>
+  </section>
+
+  <footer>
+    تطبيق من صنع الباز · يشتغل أوفلاين · مفيش تتبع ولا إعلانات<br>
+    <a href="index.html">رجوع لمكتبة التطبيقات</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'baz_payroll_v1';
+  var db = { employees: [], company: '' };
+  var editingId = null;
+
+  /* ===== قواعد ٢٠٢٦ ===== */
+  var RULES = {
+    year: 2026,
+    insMin: 2700,
+    insMax: 16700,
+    insEmployee: 0.11,
+    insEmployer: 0.1875,
+    personalExemption: 20000
+  };
+
+  function taxAnnual(base){
+    var seg;
+    if(base <= 600000)       seg = [[40000,0],[55000,10],[70000,15],[200000,20],[400000,22.5],[Infinity,25]];
+    else if(base <= 700000)  seg = [[55000,10],[70000,15],[200000,20],[400000,22.5],[Infinity,25]];
+    else if(base <= 800000)  seg = [[70000,15],[200000,20],[400000,22.5],[Infinity,25]];
+    else if(base <= 900000)  seg = [[200000,20],[400000,22.5],[Infinity,25]];
+    else if(base <= 1200000) seg = [[400000,22.5],[Infinity,25]];
+    else                     seg = [[1200000,25],[Infinity,27.5]];
+    var tax = 0, lower = 0;
+    for(var i = 0; i < seg.length; i++){
+      var up = seg[i][0], rate = seg[i][1];
+      if(base > lower){
+        var part = Math.min(base, up) - lower;
+        if(part > 0) tax += part * rate / 100;
+      }
+      lower = up;
+      if(base <= lower) break;
+    }
+    return tax;
+  }
+
+  function calc(gross, otherDed){
+    gross = Math.max(0, num(gross));
+    otherDed = Math.max(0, num(otherDed));
+    if(gross === 0){
+      return { gross:0, insBase:0, ins:0, taxableAnnual:0, taxAnnual:0, taxMonth:0, ded:otherDed, net:0, employerCost:0 };
+    }
+    var insBase = Math.min(RULES.insMax, Math.max(RULES.insMin, gross));
+    var ins = round2(insBase * RULES.insEmployee);
+    var annualNet = (gross - ins) * 12;
+    var taxable = annualNet - RULES.personalExemption;
+    if(taxable < 0) taxable = 0;
+    taxable = Math.floor(taxable / 10) * 10;           /* تقريب لأقرب عشرة جنيهات أقل */
+    var tA = taxAnnual(taxable);
+    var tM = round2(tA / 12);
+    var net = round2(gross - ins - tM - otherDed);
+    return {
+      gross: round2(gross), insBase: insBase, ins: ins,
+      taxableAnnual: taxable, taxAnnual: round2(tA), taxMonth: tM,
+      ded: otherDed, net: net,
+      employerCost: round2(gross + insBase * RULES.insEmployer)
+    };
+  }
+
+  function round2(n){ return Math.round((num(n) + Number.EPSILON) * 100) / 100; }
+  function num(v){
+    if(typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).trim();
+    if(!s) return 0;
+    s = s.replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+         .replace(/[\u06f0-\u06f9]/g, function(d){ return String(d.charCodeAt(0) - 0x06f0); })
+         .replace(/,/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function fmt(n){
+    n = round2(n);
+    return n.toLocaleString('en-US', { minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2 });
+  }
+  function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  var toastTimer = null;
+  function toast(msg, isErr){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast on' + (isErr ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.className = 'toast'; }, 2200);
+  }
+
+  /* ===== التخزين ===== */
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){
+        var s = JSON.parse(raw);
+        if(s && Array.isArray(s.employees)){
+          db.employees = s.employees.map(function(e){
+            return { id: e.id || uid('e'), name: String(e.name||''), job: String(e.job||''),
+                     basic: num(e.basic), allow: num(e.allow), ded: num(e.ded) };
+          });
+          db.company = String(s.company || '');
+        }
+      }
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(db)); }
+    catch(e){ toast('المتصفح مش قادر يحفظ البيانات', true); }
+  }
+
+  /* ===== الموظفين ===== */
+  function empById(id){
+    for(var i=0;i<db.employees.length;i++){ if(db.employees[i].id === id) return db.employees[i]; }
+    return null;
+  }
+  function renderStats(){
+    var g = 0, n = 0;
+    db.employees.forEach(function(e){
+      var c = calc(e.basic + e.allow, e.ded);
+      g += c.gross; n += c.net;
+    });
+    document.getElementById('s-count').textContent = db.employees.length;
+    document.getElementById('s-gross').textContent = fmt(g);
+    document.getElementById('s-net').textContent = fmt(n);
+  }
+  function renderEmps(){
+    var box = document.getElementById('emp-list');
+    if(!db.employees.length){
+      box.innerHTML = '<div class="empty">لسه مفيش موظفين. أضف أول موظف من الفورم اللي فوق.</div>';
+      return;
+    }
+    box.innerHTML = db.employees.map(function(e){
+      var c = calc(e.basic + e.allow, e.ded);
+      return '<div class="emp">' +
+        '<div class="top"><div><div class="nm">' + esc(e.name) + '</div>' +
+        (e.job ? '<div class="job">' + esc(e.job) + '</div>' : '') + '</div>' +
+        '<div class="net">' + fmt(c.net) + ' ج</div></div>' +
+        '<div class="lines">' +
+          '<span>أساسي <b>' + fmt(e.basic) + '</b></span>' +
+          '<span>بدلات <b>' + fmt(e.allow) + '</b></span>' +
+          '<span>تأمينات <b>' + fmt(c.ins) + '</b></span>' +
+          '<span>ضريبة <b>' + fmt(c.taxMonth) + '</b></span>' +
+          (e.ded ? '<span>خصم <b>' + fmt(e.ded) + '</b></span>' : '') +
+          '<span>تكلفة الشركة <b>' + fmt(c.employerCost) + '</b></span>' +
+        '</div>' +
+        '<div class="acts">' +
+          '<button class="btn sm s" type="button" data-edit="' + e.id + '">تعديل</button>' +
+          '<button class="btn sm x" type="button" data-del="' + e.id + '">حذف</button>' +
+        '</div></div>';
+    }).join('');
+  }
+  function clearForm(){
+    editingId = null;
+    ['e-name','e-job'].forEach(function(id){ document.getElementById(id).value = ''; });
+    ['e-basic','e-allow','e-ded'].forEach(function(id){ document.getElementById(id).value = '0'; });
+    document.getElementById('form-title').textContent = 'موظف جديد';
+    document.getElementById('save-emp').textContent = 'أضف الموظف';
+    document.getElementById('cancel-edit').style.display = 'none';
+  }
+
+  document.getElementById('emp-form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('e-name').value.trim();
+    if(!name){ toast('اكتب اسم الموظف', true); return; }
+    var data = {
+      name: name,
+      job: document.getElementById('e-job').value.trim(),
+      basic: Math.max(0, num(document.getElementById('e-basic').value)),
+      allow: Math.max(0, num(document.getElementById('e-allow').value)),
+      ded: Math.max(0, num(document.getElementById('e-ded').value))
+    };
+    if(editingId){
+      var e = empById(editingId);
+      if(e){ e.name = data.name; e.job = data.job; e.basic = data.basic; e.allow = data.allow; e.ded = data.ded; }
+      toast('اتعدّل');
+    }else{
+      data.id = uid('e');
+      db.employees.push(data);
+      toast('اتضاف الموظف');
+    }
+    save(); clearForm(); renderAll();
+  });
+  document.getElementById('cancel-edit').addEventListener('click', clearForm);
+
+  document.getElementById('emp-list').addEventListener('click', function(ev){
+    var b = ev.target.closest('button');
+    if(!b) return;
+    var id = b.getAttribute('data-edit') || b.getAttribute('data-del');
+    if(!id) return;
+    var e = empById(id);
+    if(!e) return;
+    if(b.hasAttribute('data-edit')){
+      editingId = id;
+      document.getElementById('e-name').value = e.name;
+      document.getElementById('e-job').value = e.job;
+      document.getElementById('e-basic').value = e.basic;
+      document.getElementById('e-allow').value = e.allow;
+      document.getElementById('e-ded').value = e.ded;
+      document.getElementById('form-title').textContent = 'تعديل: ' + e.name;
+      document.getElementById('save-emp').textContent = 'احفظ التعديل';
+      document.getElementById('cancel-edit').style.display = 'inline-flex';
+      document.getElementById('e-name').focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if(!confirm('تحذف ' + e.name + '؟')) return;
+    db.employees = db.employees.filter(function(x){ return x.id !== id; });
+    save(); renderAll(); toast('اتحذف');
+  });
+
+  /* ===== كشف المرتبات ===== */
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function initSelectors(){
+    var m = document.getElementById('s-month'), y = document.getElementById('s-year');
+    m.innerHTML = MONTHS.map(function(name, i){ return '<option value="' + i + '">' + name + '</option>'; }).join('');
+    var now = new Date();
+    m.value = String(now.getMonth());
+    var yrs = [];
+    for(var yy = now.getFullYear() - 1; yy <= now.getFullYear() + 1; yy++) yrs.push(yy);
+    y.innerHTML = yrs.map(function(v){ return '<option value="' + v + '">' + v + '</option>'; }).join('');
+    y.value = String(now.getFullYear());
+  }
+  function renderSheet(){
+    var body = document.getElementById('sheet-body'), foot = document.getElementById('sheet-foot');
+    var tG=0,tB=0,tA=0,tI=0,tT=0,tD=0,tN=0;
+    body.innerHTML = db.employees.length ? db.employees.map(function(e, i){
+      var c = calc(e.basic + e.allow, e.ded);
+      tG += c.gross; tB += num(e.basic); tA += num(e.allow); tI += c.ins; tT += c.taxMonth; tD += num(e.ded); tN += c.net;
+      return '<tr><td class="n">' + (i+1) + '</td><td>' + esc(e.name) + '</td>' +
+        '<td class="n">' + fmt(e.basic) + '</td><td class="n">' + fmt(e.allow) + '</td><td class="n">' + fmt(c.gross) + '</td>' +
+        '<td class="n">' + fmt(c.ins) + '</td><td class="n">' + fmt(c.taxMonth) + '</td><td class="n">' + fmt(e.ded) + '</td>' +
+        '<td class="n"><b>' + fmt(c.net) + '</b></td></tr>';
+    }).join('') : '<tr><td colspan="9" class="empty">مفيش موظفين.</td></tr>';
+    foot.innerHTML = '<tr class="tot"><td></td><td>الإجمالي</td><td class="n">' + fmt(tB) + '</td><td class="n">' + fmt(tA) + '</td><td class="n">' + fmt(tG) + '</td>' +
+      '<td class="n">' + fmt(tI) + '</td><td class="n">' + fmt(tT) + '</td><td class="n">' + fmt(tD) + '</td><td class="n">' + fmt(tN) + '</td></tr>';
+    var cards = document.getElementById('sheet-cards');
+    cards.innerHTML = (db.employees.length ? db.employees.map(function(e){
+      var c = calc(e.basic + e.allow, e.ded);
+      return '<div class="emp"><div class="top"><div><div class="nm">' + esc(e.name) + '</div>' +
+        (e.job ? '<div class="job">' + esc(e.job) + '</div>' : '') + '</div>' +
+        '<div class="net">' + fmt(c.net) + ' ج</div></div>' +
+        '<div class="lines">' +
+          '<span>أساسي <b>' + fmt(e.basic) + '</b></span>' +
+          '<span>بدلات <b>' + fmt(e.allow) + '</b></span>' +
+          '<span>إجمالي <b>' + fmt(c.gross) + '</b></span>' +
+          '<span>تأمينات <b>' + fmt(c.ins) + '</b></span>' +
+          '<span>ضريبة <b>' + fmt(c.taxMonth) + '</b></span>' +
+          '<span>خصم <b>' + fmt(e.ded) + '</b></span>' +
+        '</div></div>';
+    }).join('') : '<div class="empty">مفيش موظفين.</div>') +
+    '<div class="tot-card"><div class="nm" style="font-weight:800">إجمالي الشهر</div><div class="lines">' +
+      '<span>إجمالي المرتبات <b>' + fmt(tG) + '</b></span>' +
+      '<span>تأمينات <b>' + fmt(tI) + '</b></span>' +
+      '<span>ضريبة <b>' + fmt(tT) + '</b></span>' +
+      '<span>صافي الصرف <b>' + fmt(tN) + '</b></span>' +
+    '</div></div>';
+    var mi = parseInt(document.getElementById('s-month').value, 10);
+    var yr = document.getElementById('s-year').value;
+    var title = (db.company ? db.company + ' — ' : '') + 'كشف مرتبات ' + MONTHS[mi] + ' ' + yr;
+    document.getElementById('print-title').textContent = title;
+  }
+  function downloadCSV(){
+    var mi = parseInt(document.getElementById('s-month').value, 10);
+    var yr = document.getElementById('s-year').value;
+    var rows = [[(db.company || 'كشف مرتبات') + ' — ' + MONTHS[mi] + ' ' + yr]];
+    rows.push(['#','الاسم','الوظيفة','أساسي','بدلات','الإجمالي','تأمينات','ضريبة','خصم','الصافي']);
+    var tG=0,tI=0,tT=0,tD=0,tN=0;
+    db.employees.forEach(function(e, i){
+      var c = calc(e.basic + e.allow, e.ded);
+      tG+=c.gross; tI+=c.ins; tT+=c.taxMonth; tD+=num(e.ded); tN+=c.net;
+      rows.push([i+1, e.name, e.job, e.basic, e.allow, c.gross, c.ins, c.taxMonth, e.ded, c.net]);
+    });
+    rows.push(['','الإجمالي','','','',tG,tI,tT,tD,tN]);
+    var csv = '\ufeff' + rows.map(function(r){
+      return r.map(function(c){
+        var s = String(c == null ? '' : c);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+      }).join(',');
+    }).join('\r\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'payroll-' + yr + '-' + String(mi+1).padStart(2,'0') + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('الكشف اتنزّل');
+  }
+
+  /* ===== التحقق ===== */
+  function renderVerify(){
+    var rows = [8500, 15000].map(function(g){
+      var c = calc(g, 0);
+      return '<tr><td class="n">' + fmt(g) + '</td><td class="n">' + fmt(c.ins) + '</td><td class="n">' + fmt(c.taxMonth) + '</td><td class="n"><b>' + fmt(c.net) + '</b></td></tr>';
+    }).join('');
+    document.getElementById('verify-body').innerHTML = rows;
+  }
+
+  /* ===== تابات ===== */
+  function switchTab(name){
+    ['emps','sheet','how'].forEach(function(t){
+      var sec = document.getElementById('tab-' + t);
+      var btn = document.querySelector('.tabs button[data-tab="' + t + '"]');
+      var on = (t === name);
+      if(sec) sec.hidden = !on;
+      if(btn) btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if(name === 'sheet') renderSheet();
+    if(name === 'how') renderVerify();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
+    b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
+  });
+
+  document.getElementById('s-company').addEventListener('input', function(){
+    db.company = this.value;
+    save(); renderSheet();
+  });
+  document.getElementById('s-month').addEventListener('change', renderSheet);
+  document.getElementById('s-year').addEventListener('change', renderSheet);
+  document.getElementById('print-sheet').addEventListener('click', function(){ window.print(); });
+  document.getElementById('csv-sheet').addEventListener('click', downloadCSV);
+
+  function renderAll(){ renderStats(); renderEmps(); renderSheet(); }
+
+  /* ===== تشغيل ===== */
+  load();
+  initSelectors();
+  document.getElementById('s-company').value = db.company || '';
+  if(!db.employees.length){
+    db.employees = [
+      { id: uid('e'), name: 'محمد الباز', job: 'محاسب', basic: 7000, allow: 1500, ded: 0 },
+      { id: uid('e'), name: 'أحمد سعيد', job: 'كاشير', basic: 6000, allow: 500, ded: 0 }
+    ];
+    save();
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>
