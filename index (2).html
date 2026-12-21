@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتبة التطبيقات — الباز</title>
+<meta name="description" content="كل التطبيقات في مكان واحد: تطبيقات أندرويد تنزّلها وتثبّتها، وتطبيقات ويب تفتحها من المتصفح. بدون متجر وبدون تتبع.">
+<meta name="theme-color" content="#0a0f1e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#0a0f1e; --bg2:#0f1730; --card:#131c33; --card2:#182342;
+    --line:#25324f; --txt:#eef2ff; --muted:#9aa8c7; --accent:#4f8cff; --accent2:#22d3a5;
+    --warn:#ffb020;
+    --r:18px;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    line-height:1.65; font-size:16px;
+    background-image:radial-gradient(900px 420px at 85% -10%,#1b2b57 0%,transparent 60%),radial-gradient(700px 400px at 5% 0%,#15314a 0%,transparent 55%);
+    background-repeat:no-repeat;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1020px;margin:0 auto;padding:22px 16px 56px}
+  header.top{display:flex;align-items:center;gap:12px;padding:6px 0 20px}
+  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#4f8cff,#22d3a5);display:grid;place-items:center;flex:0 0 auto}
+  .logo svg{width:26px;height:26px}
+  .brand{font-weight:800;font-size:19px;letter-spacing:.2px}
+  .brand span{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:0}
+  h1{font-size:clamp(26px,6vw,38px);line-height:1.25;margin:10px 0 8px;font-weight:800}
+  .lead{color:var(--muted);font-size:15.5px;margin:0 0 22px;max-width:56ch}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-size:13.5px;color:var(--muted)}
+  .stat b{color:var(--txt);font-size:15px}
+  .filters{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:8px 16px;border-radius:999px;font-size:14px;font-family:inherit;cursor:pointer;transition:.15s}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  h2.sec{font-size:15px;color:var(--muted);font-weight:700;letter-spacing:.3px;margin:26px 2px 12px}
+  .grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:660px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:var(--r);padding:14px;
+    display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;
+  }
+  .card .ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#0d1526;border:1px solid var(--line)}
+  .card .ico svg{width:26px;height:26px}
+  .card h3{margin:0;font-size:16.5px;font-weight:800;line-height:1.35}
+  .card p{margin:4px 0 0;font-size:13.8px;color:var(--muted);line-height:1.6}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0}
+  .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#0d1526}
+  .tag.apk{color:#c9d9ff;border-color:#2f4573;background:#152344}
+  .tag.web{color:#bdf3e2;border-color:#1f5a4a;background:#0f2f28}
+  .card .act{grid-column:1/-1;margin-top:12px;display:block}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 16px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent}
+  .btn.dl{background:var(--accent);color:#fff}
+  .btn.open{background:#17203a;color:var(--txt);border-color:var(--line)}
+  .btn svg{width:17px;height:17px;opacity:.95}
+  .note{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:13.8px;color:var(--muted)}
+  .note b{color:var(--txt)}
+  .note ul{margin:8px 0 0;padding-inline-start:18px}
+  .note li{margin:4px 0}
+  footer{margin-top:28px;text-align:center;color:#6c7a99;font-size:12.5px;line-height:1.9}
+  .hide{display:none!important}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+    </div>
+    <div class="brand">مكتبة التطبيقات<span>كل اللي عملناه، في صفحة واحدة</span></div>
+  </header>
+
+  <h1>تطبيقاتي في مكان واحد</h1>
+  <p class="lead">تطبيقات أندرويد تنزّلها وتثبّتها على الموبايل، وتطبيقات ويب تفتحها من المتصفح على أي جهاز. كل حاجة من غير متجر، ومن غير ما تسجّل حساب.</p>
+
+  <div class="stats">
+    <div class="stat"><b>٨</b> تطبيقات</div>
+    <div class="stat"><b>٤</b> أندرويد</div>
+    <div class="stat"><b>٤</b> ويب</div>
+    <div class="stat">آخر تحديث: ديسمبر ٢٠٢٦</div>
+  </div>
+
+  <div class="filters" role="group" aria-label="فلترة التطبيقات">
+    <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-filter="apk" aria-pressed="false">أندرويد</button>
+    <button class="chip" data-filter="web" aria-pressed="false">ويب</button>
+  </div>
+
+  <h2 class="sec">تطبيقات أندرويد — تنزيل مباشر</h2>
+  <div class="grid" id="grid">
+
+    <article class="card" data-kind="apk">
+      <div class="ico" style="background:#132a4d;border-color:#1f3f70">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7fb2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h9l5 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 17h5"/></svg>
+      </div>
+      <div>
+        <h3>دفتر المحاسب ٤</h3>
+        <p>كورس محاسبة كامل شغّال أوفلاين: ١٢٦ درس من الصفر للاحتراف، مع امتحانات وملفات إكسل.</p>
+        <div class="meta"><span class="tag apk">أندرويد</span><span class="tag">١٩٫٤ ميجا</span><span class="tag">نسخة ٤٫٠</span></div>
+      </div>
+      <div class="act"><a class="btn dl" href="daftar4.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 12l5 5 5-5"/><path d="M5 20h14"/></svg>
+        نزّل الـAPK
+      </a></div>
+    </article>
+
+    <article class="card" data-kind="apk">
+      <div class="ico" style="background:#12352a;border-color:#1f5a45">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#5fe0b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4h15L21 9"/><path d="M4 9v10h16V9"/><path d="M9 19v-5h6v5"/></svg>
+      </div>
+      <div>
+        <h3>دفتر المحل</h3>
+        <p>كاشير ومخزون للمحلات: بيع وشراء، أرصدة العملاء والموردين، باركود، وطباعة فاتورة بالبلوتوث.</p>
+        <div class="meta"><span class="tag apk">أندرويد</span><span class="tag">٣٥٤ كيلو</span><span class="tag">نسخة ٤٫١</span></div>
+      </div>
+      <div class="act"><a class="btn dl" href="shopbook.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 12l5 5 5-5"/><path d="M5 20h14"/></svg>
+        نزّل الـAPK
+      </a></div>
+    </article>
+
+    <article class="card" data-kind="apk">
+      <div class="ico" style="background:#3a1a24;border-color:#6a2c3a">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="7"/><path d="M9 10h.01M15 10h.01"/><path d="M9.5 14.5c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9"/><path d="M8 18l-1 3M16 18l1 3"/></svg>
+      </div>
+      <div>
+        <h3>زومبي الحارة</h3>
+        <p>لعبة نجاة بلمسة مصرية: حودة بالجلباب بيرمي الشبشب على الزومبي، موجات وأشكال مختلفة وحوش.</p>
+        <div class="meta"><span class="tag apk">أندرويد</span><span class="tag">٣٣ كيلو</span><span class="tag">نسخة ٢٫٠</span></div>
+      </div>
+      <div class="act"><a class="btn dl" href="zombie.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 12l5 5 5-5"/><path d="M5 20h14"/></svg>
+        نزّل الـAPK
+      </a></div>
+    </article>
+
+    <article class="card" data-kind="apk">
+      <div class="ico" style="background:#2a2440;border-color:#4a3d78">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b9a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21H3l1.3-9.7a4 4 0 0 0 5-5"/><path d="M9 3h6"/></svg>
+      </div>
+      <div>
+        <h3>أدواتي المجانية</h3>
+        <p>التسع أدوات كتطبيق أندرويد شغّال أوفلاين: PDF، فواتير ومخزون، QR، صور، مصروفات، سي في، CRM.</p>
+        <div class="meta"><span class="tag apk">أندرويد</span><span class="tag">٢٧٨ كيلو</span><span class="tag">نسخة ٢٫٠</span></div>
+      </div>
+      <div class="act"><a class="btn dl" href="tools.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 12l5 5 5-5"/><path d="M5 20h14"/></svg>
+        نزّل الـAPK
+      </a></div>
+    </article>
+
+  </div>
+
+  <h2 class="sec">تطبيقات ويب — تفتح فورًا من المتصفح</h2>
+  <div class="grid">
+
+    <article class="card" data-kind="web">
+      <div class="ico" style="background:#0f2f2b;border-color:#1f5a52">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#5fe0c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg>
+      </div>
+      <div>
+        <h3>موقع الحاسبات</h3>
+        <p>أكتر من ٣٠ حاسبة مالية بالعربي: قرض، مرتب، كهربا، غاز، تقسيط، زكاة، ميراث، إيجار أو تمليك.</p>
+        <div class="meta"><span class="tag web">ويب</span><span class="tag">يشتغل أوفلاين</span></div>
+      </div>
+      <div class="act"><a class="btn open" href="https://mouhmmed-elbaz.github.io/hesabat/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+        افتح الموقع
+      </a></div>
+    </article>
+
+    <article class="card" data-kind="web">
+      <div class="ico" style="background:#152344;border-color:#2f4573">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9cc0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </div>
+      <div>
+        <h3>الأدوات المجانية</h3>
+        <p>تسع أدوات بتشتغل جوه المتصفح: PDF، فواتير ومخزون، QR، محرر صور، مصروفات، سي في، CRM، اختبارات، مشاريع.</p>
+        <div class="meta"><span class="tag web">ويب</span><span class="tag">٩ أدوات</span></div>
+      </div>
+      <div class="act"><a class="btn open" href="https://mouhmmed-elbaz.github.io/tools/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+        افتح الأدوات
+      </a></div>
+    </article>
+
+    <article class="card" data-kind="web">
+      <div class="ico" style="background:#3a2c14;border-color:#6d5322">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffc36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 4v3"/><path d="M3 19h18"/></svg>
+      </div>
+      <div>
+        <h3>عربية الفول</h3>
+        <p>لعبة إدارة عربية فول: تطوّر العربية، تشغّل ناس، وتفتح فروع. ابدأ من عربية واحدة ووصّل لسلسلة.</p>
+        <div class="meta"><span class="tag web">ويب</span><span class="tag">لعبة</span></div>
+      </div>
+      <div class="act"><a class="btn open" href="https://mouhmmed-elbaz.github.io/tools/foul.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+        العب
+      </a></div>
+    </article>
+
+    <article class="card" data-kind="web">
+      <div class="ico" style="background:#1b2a3a;border-color:#2f4a63">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h16"/><path d="M6 16v-3l2-4h8l2 4v3"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/></svg>
+      </div>
+      <div>
+        <h3>لعبة التاكسي</h3>
+        <p>أركيد توصيل: توصّل الركاب في وقتهم، ليل ونهار ومطر، وثلاث مناطق في المدينة.</p>
+        <div class="meta"><span class="tag web">ويب</span><span class="tag">لعبة</span></div>
+      </div>
+      <div class="act"><a class="btn open" href="https://mouhmmed-elbaz.github.io/tools/taxi/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+        العب
+      </a></div>
+    </article>
+
+  </div>
+
+  <div class="note">
+    <b>قبل ما تثبّت تطبيق أندرويد:</b>
+    <ul>
+      <li>نزّل ملف الـAPK، وافتحه من مجلد «التنزيلات» — لو فتحته من داخل المتصفح بس مش هيثبت.</li>
+      <li>لو الموبايل حذّر إن المصدر غير معروف، اختار «تثبيت» عادي.</li>
+      <li>لو عندك نسخة قديمة من نفس التطبيق، ثبّت الجديدة فوقها؛ ولو رفض، شيّل القديمة بعد ما تاخد نسخة احتياطية.</li>
+    </ul>
+  </div>
+
+  <footer>
+    كل التطبيقات هنا من صنع الباز · مفيش تتبع ولا إعلانات ولا حسابات<br>
+    البيانات اللي بتدخلها في التطبيقات بتفضل على جهازك.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      var f = c.dataset.filter;
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', String(x === c)); });
+      cards.forEach(function(card){
+        card.classList.toggle('hide', !(f === 'all' || card.dataset.kind === f));
+      });
+      document.querySelectorAll('h2.sec').forEach(function(h){ h.classList.toggle('hide', f !== 'all'); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
