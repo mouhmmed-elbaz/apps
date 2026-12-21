@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنامج مخزون بسيط — أصناف وحركة وتنبيه نقص وقيمة المخزون</title>
+<meta name="description" content="تطبيق مخزون أونلاين: أصناف بكميات وأسعار وحد أدنى، تنبيه لما الكمية تقل، إضافة وصرف، تقرير بقيمة المخزون والربح المتوقع، وتصدير إكسل.">
+<link rel="canonical" href="https://mouhmmed-elbaz.github.io/apps/app-inventory.html">
+<link rel="alternate" hreflang="en" href="https://mouhmmed-elbaz.github.io/apps/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مكتبة التطبيقات — الباز">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مخزون">
+<meta property="og:description" content="تطبيق مخزون أونلاين: أصناف بكميات وأسعار وحد أدنى، تنبيه لما الكمية تقل، إضافة وصرف، تقرير بقيمة المخزون والربح المتوقع، وتصدير إكسل.">
+<meta property="og:url" content="https://mouhmmed-elbaz.github.io/apps/app-inventory.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0a0f1e">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#0a0f1e;--bg2:#0f1730;--card:#131c33;--card2:#182342;--line:#25324f;--txt:#eef2ff;--muted:#9aa8c7;--accent:#4f8cff;--accent2:#22d3a5;--r:18px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,-apple-system,sans-serif;line-height:1.75;font-size:16.5px;background-image:radial-gradient(900px 420px at 85% -10%,#1b2b57 0%,transparent 60%),radial-gradient(700px 400px at 5% 0%,#15314a 0%,transparent 55%);background-repeat:no-repeat}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;align-items:center;gap:10px;padding:6px 0 14px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#4f8cff,#22d3a5);display:grid;place-items:center;flex:0 0 auto}
+.logo svg{width:22px;height:22px}
+.crumb{font-size:13.5px;color:var(--muted)}
+.crumb a{color:var(--muted)}
+h1{font-size:clamp(24px,5.5vw,34px);line-height:1.3;margin:14px 0 8px;font-weight:800}
+.lead{color:var(--muted);font-size:16px;margin:0 0 16px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--muted)}
+.tag b{color:var(--txt);font-weight:700}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border-radius:14px;padding:13px 22px;font-weight:700;font-size:15.5px;border:1px solid transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.alt{background:transparent;border-color:var(--line);color:var(--txt)}
+.btn svg{width:18px;height:18px}
+section{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 14px}
+h2{font-size:18.5px;margin:0 0 10px;font-weight:800}
+ul,ol{margin:0;padding-inline-start:22px}
+li{margin:0 0 7px}
+p{margin:0 0 10px}
+p:last-child,ul:last-child,ol:last-child{margin-bottom:0}
+details{border-top:1px solid var(--line);padding:11px 0}
+details:first-of-type{border-top:0;padding-top:0}
+summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:20px;color:var(--accent2);font-weight:800}
+details[open] summary::before{content:"−"}
+details p{color:var(--muted);font-size:15px;margin:8px 0 0;padding-inline-start:20px}
+.rel{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none;margin:0}
+.rel li{margin:0}
+.rel a{display:inline-block;background:#0f1730;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--txt)}
+footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:26px;line-height:1.9}
+footer a{color:var(--muted);text-decoration:underline}
+.note{font-size:14px;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "مخزون", "description": "تطبيق مخزون أونلاين: أصناف بكميات وأسعار وحد أدنى، تنبيه لما الكمية تقل، إضافة وصرف، تقرير بقيمة المخزون والربح المتوقع، وتصدير إكسل.", "url": "https://mouhmmed-elbaz.github.io/apps/app-inventory.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "مكتبة التطبيقات — الباز", "url": "https://mouhmmed-elbaz.github.io/apps/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "بيحسب قيمة المخزون إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "بالكمية × سعر التكلفة، وبيوريك كمان قيمة البيع والربح المتوقع لو بعت المخزون كله بسعر البيع."}}, {"@type": "Question", "name": "بيسمح أصرف أكتر من المتاح؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، بيرفض الصرف لو الكمية المتاحة أقل من المطلوب."}}, {"@type": "Question", "name": "بياناتي بتتحفظ فين؟", "acceptedAnswer": {"@type": "Answer", "text": "على جهازك في المتصفح. نزّل CSV كل فترة كنسخة احتياطية."}}, {"@type": "Question", "name": "محتاج نت؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، بيشتغل أوفلاين بعد أول فتح."}}, {"@type": "Question", "name": "ينفع لمخزن كبير؟", "acceptedAnswer": {"@type": "Answer", "text": "ده مخزون بسيط لمحل أو مخزن واحد. لو محتاج فواتير وربط بالبيع، شوف «دفتر المحل» أو «فاتورة بيع»."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
+  <div class="crumb"><a href="./">مكتبة التطبيقات</a> ← مخزون</div>
+</header>
+<main>
+<h1>مخزون — أصنافك وحركتك وقيمة مخزنك</h1>
+<p class="lead">سجّل الأصناف بأسعارها وحد أدنى لكل صنف، وسجّل اللي داخل واللي خارج، والتطبيق ينبهك قبل ما صنف يخلص ويطلعلك قيمة المخزون.</p>
+<div class="meta"><span class="tag"><b>ويب</b></span><span class="tag">تنبيه نقص</span><span class="tag">تقرير قيمة المخزون</span><span class="tag">تصدير إكسل</span></div>
+<div class="cta"><a class="btn" href="inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>افتح برنامج المخزون</a></div>
+<section>
+  <h2>بيعمل إيه</h2>
+  <ul><li><b>أصناف كاملة</b>: الاسم والوحدة والكمية وسعر التكلفة وسعر البيع وحد أدنى.</li><li><b>تنبيه نقص</b>: أي صنف يوصل الحد الأدنى بيتعلّم بالأصفر ويظهر في التنبيهات.</li><li><b>حركة مخزن</b>: إضافة وصرف لكل صنف، مع البيان والتاريخ، والتطبيق بيرفض الصرف لو الكمية أقل من المطلوب.</li><li><b>قيمة المخزون</b> بالتكلفة، وقيمة البيع، والربح المتوقع لو بعت كله.</li><li><b>تقرير قابل للطباعة</b> وتصدير CSV يفتح في إكسل.</li><li><b>يشتغل أوفلاين</b> والبيانات على جهازك.</li></ul>
+</section>
+<section>
+  <h2>مين يستخدمه</h2>
+  <p>محل أو مخزن صغير عايز يعرف عنده كام من كل صنف وقيمتهم بكام، ومين الأصناف اللي بتخلص بسرعة — من غير برنامج محاسبة كبير.</p>
+</section>
+<section>
+  <h2>إزاي تستخدمه</h2>
+  <ol><li>افتح التطبيق من الزر فوق.</li><li>من تاب «الأصناف» دوس «صنف جديد» واكتب الاسم والوحدة والكمية وسعر التكلفة وسعر البيع والحد الأدنى.</li><li>من تاب «حركة» سجّل كل إضافة أو صرف: الصنف والكمية والتاريخ والبيان.</li><li>راقب «تنبيهات النقص» عشان تطلب قبل ما الصنف يخلص.</li><li>من تاب «التقرير» شوف قيمة المخزون واطبعه أو نزّله CSV كنسخة احتياطية.</li></ol>
+</section>
+<section>
+  <h2>أسئلة شائعة</h2>
+  <details><summary>بيحسب قيمة المخزون إزاي؟</summary><p>بالكمية × سعر التكلفة، وبيوريك كمان قيمة البيع والربح المتوقع لو بعت المخزون كله بسعر البيع.</p></details><details><summary>بيسمح أصرف أكتر من المتاح؟</summary><p>لأ، بيرفض الصرف لو الكمية المتاحة أقل من المطلوب.</p></details><details><summary>بياناتي بتتحفظ فين؟</summary><p>على جهازك في المتصفح. نزّل CSV كل فترة كنسخة احتياطية.</p></details><details><summary>محتاج نت؟</summary><p>لأ، بيشتغل أوفلاين بعد أول فتح.</p></details><details><summary>ينفع لمخزن كبير؟</summary><p>ده مخزون بسيط لمحل أو مخزن واحد. لو محتاج فواتير وربط بالبيع، شوف «دفتر المحل» أو «فاتورة بيع».</p></details>
+</section>
+<section>
+  <h2>تطبيقات تانية من نفس المكتبة</h2>
+  <ul class="rel"><li><a href="app-invoice.html">فاتورة بيع</a></li><li><a href="app-shopbook.html">دفتر المحل</a></li><li><a href="app-payroll.html">مرتبات</a></li></ul>
+  <p class="note" style="margin-top:12px"><a href="./">كل التطبيقات في صفحة واحدة</a></p>
+</section>
+</main>
+<footer>
+  مخزون من صنع الباز · مفيش تتبع ولا إعلانات ولا حسابات<br>
+  البيانات اللي بتدخلها في التطبيق بتفضل على جهازك.<br>
+  <a href="./">المكتبة</a> · <a href="./en/">English</a>
+</footer>
+</div>
+</body>
+</html>
