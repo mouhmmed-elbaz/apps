@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تفقيط — المبلغ بالحروف</title>
+<meta name="description" content="اكتب المبلغ بالجنيه واطلع المبلغ مكتوب بالحروف بالعربي، بالآلاف والملايين والكسور بالقرش. يشتغل أوفلاين بدون نت وبدون أي مكتبة خارجية.">
+<meta name="theme-color" content="#0a0f1e">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#0a0f1e; --card:#131c33; --card2:#182342; --line:#25324f;
+    --txt:#eef2ff; --muted:#9aa8c7; --accent:#4f8cff; --accent2:#22d3a5; --warn:#ffb020;
+    --r:18px;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    line-height:1.7; font-size:16px;
+    background-image:radial-gradient(900px 420px at 85% -10%,#1b2b57 0%,transparent 60%),radial-gradient(700px 400px at 5% 0%,#15314a 0%,transparent 55%);
+    background-repeat:no-repeat; min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  header.top{display:flex;align-items:center;gap:12px;padding:4px 0 18px}
+  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#4f8cff,#22d3a5);display:grid;place-items:center;flex:0 0 auto}
+  .logo svg{width:26px;height:26px}
+  .brand{font-weight:800;font-size:19px}
+  .brand span{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+  h1{font-size:clamp(23px,5.6vw,32px);line-height:1.3;margin:6px 0 6px;font-weight:800}
+  .lead{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+  .panel{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  label.lbl{display:block;font-size:13.5px;color:var(--muted);margin:0 2px 7px;font-weight:700}
+  .inputRow{display:flex;align-items:stretch;gap:8px}
+  #amount{
+    flex:1 1 auto; min-width:0; background:#0c1426; border:1px solid var(--line); color:var(--txt);
+    border-radius:14px; padding:14px 16px; font-size:26px; font-weight:800; font-family:inherit;
+    text-align:left; direction:ltr; letter-spacing:.5px;
+  }
+  #amount:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,140,255,.18)}
+  .cur{display:grid;place-items:center;padding:0 14px;border-radius:14px;background:#0c1426;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:14px;white-space:nowrap}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 0}
+  .chip{border:1px solid var(--line);background:#0d1526;color:var(--muted);padding:7px 13px;border-radius:999px;font-size:13px;font-family:inherit;cursor:pointer}
+  .chip:hover{color:var(--txt);border-color:#34508a}
+  .outBox{margin:16px 0 0;background:#0c1426;border:1px solid #2a3d63;border-radius:16px;padding:16px}
+  .outBox .cap{font-size:12.5px;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .outBox .cap b{color:#9cc0ff;font-weight:700}
+  #out{font-size:clamp(19px,4.6vw,24px);font-weight:800;line-height:1.75;margin:0;word-break:break-word;color:#fff}
+  #out.err{color:var(--warn);font-size:16px;font-weight:700}
+  .row2{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14.5px;font-family:inherit;cursor:pointer;border:1px solid transparent}
+  .btn.p{background:var(--accent);color:#fff;flex:1 1 140px}
+  .btn.s{background:#17203a;color:var(--txt);border-color:var(--line);flex:0 0 auto}
+  .btn svg{width:17px;height:17px}
+  .opts{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+  .opts label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .opts input{width:17px;height:17px;accent-color:var(--accent)}
+  .help{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:13.8px;color:var(--muted)}
+  .help b{color:var(--txt)}
+  .help ul{margin:8px 0 0;padding-inline-start:18px}
+  .help li{margin:5px 0}
+  .ex{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:2}
+  .ex code{background:#0c1426;border:1px solid var(--line);border-radius:7px;padding:1px 6px;color:#c9d9ff;font-family:inherit;direction:ltr;display:inline-block}
+  footer{margin-top:26px;text-align:center;color:#6c7a99;font-size:12.5px;line-height:1.9}
+  .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;background:#22d3a5;color:#06231a;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/><path d="M17 12l3 3-3 3"/></svg>
+    </div>
+    <div class="brand">تفقيط<span>المبلغ بالحروف، بالعربي</span></div>
+  </header>
+
+  <h1>اكتب المبلغ يطلع بالحروف</h1>
+  <p class="lead">بالجنيه والقرش، من الصفر للمليارات. كل حاجة بتحصل على جهازك، ومفيش نت مطلوب.</p>
+
+  <div class="panel">
+    <label class="lbl" for="amount">المبلغ بالجنيه</label>
+    <div class="inputRow">
+      <input id="amount" inputmode="decimal" autocomplete="off" spellcheck="false" value="17360" aria-describedby="out">
+      <span class="cur">ج.م</span>
+    </div>
+
+    <div class="chips" id="chips">
+      <button class="chip" type="button" data-v="17360">17,360</button>
+      <button class="chip" type="button" data-v="1250.50">1,250.50</button>
+      <button class="chip" type="button" data-v="1000000">مليون</button>
+      <button class="chip" type="button" data-v="0">صفر</button>
+      <button class="chip" type="button" data-v="99.99">99.99</button>
+    </div>
+
+    <div class="outBox">
+      <p class="cap"><span>المبلغ بالحروف</span><b id="figures"></b></p>
+      <p id="out" aria-live="polite"></p>
+    </div>
+
+    <div class="row2">
+      <button class="btn p" id="copy" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        انسخ النص
+      </button>
+      <button class="btn s" id="clear" type="button">امسح</button>
+    </div>
+
+    <div class="opts">
+      <label><input type="checkbox" id="checkForm"> صيغة الشيك: «فقط … لا غير»</label>
+    </div>
+  </div>
+
+  <div class="help">
+    <b>بيمشي إزاي:</b>
+    <ul>
+      <li>الجنيه كامل، والقرش أول رقمين بعد العلامة العشرية. لو كتبت 17,360.50 يبقى 17,360 جنيه و50 قرش.</li>
+      <li>بيتعامل مع الآلاف والملايين والمليارات والتريليونات، ومع الصفر.</li>
+      <li>بيقرا الأرقام العربي (١٧٣٦٠) والكلام الإنجليزي (17360) والفاصلة والمسافات.</li>
+      <li>لو كتبت أكتر من رقمين بعد العلامة، بياخد أول رقمين بس.</li>
+    </ul>
+    <div class="ex">
+      أمثلة: <code>17360</code> ← سبعة عشر ألف وثلاثماية وستين جنيهًا · <code>1000000</code> ← مليون جنيه · <code>0.75</code> ← خمسة وسبعين قرشًا
+    </div>
+  </div>
+
+  <footer>
+    تطبيق من صنع الباز · يشتغل أوفلاين · مفيش تتبع ولا إعلانات<br>
+    المبلغ اللي بتكتبه بيفضل على جهازك.
+  </footer>
+</div>
+
+<div class="toast" id="toast">اتنسخ</div>
+
+<script>
+/*==ENGINE-START==*/
+var AR = {
+  ones: ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'],
+  tens: ['', '', 'عشرين', 'ثلاثين', 'أربعين', 'خمسين', 'ستين', 'سبعين', 'ثمانين', 'تسعين'],
+  teens: ['عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'],
+  hundreds: ['', 'مية', 'ميتين', 'ثلاثماية', 'أربعمية', 'خمسمية', 'ستماية', 'سبعمية', 'ثمانمية', 'تسعمية'],
+  scales: [
+    ['ألف', 'ألفين', 'آلاف'],
+    ['مليون', 'مليونين', 'ملايين'],
+    ['مليار', 'مليارين', 'مليارات'],
+    ['تريليون', 'تريليونين', 'تريليونات']
+  ]
+};
+
+/* 1..999 بالحروف */
+function basicWords(n) {
+  var parts = [];
+  var h = Math.floor(n / 100);
+  var r = n % 100;
+  if (h) parts.push(AR.hundreds[h]);
+  if (r) {
+    if (r < 10) parts.push(AR.ones[r]);
+    else if (r === 10) parts.push('عشرة');
+    else if (r < 20) parts.push(AR.teens[r - 10]);
+    else {
+      var t = Math.floor(r / 10), u = r % 10;
+      if (u) parts.push(AR.ones[u] + ' و' + AR.tens[t]);
+      else parts.push(AR.tens[t]);
+    }
+  }
+  return parts.join(' و');
+}
+
+/* مجموعة واحدة (1..999) مع اسم المرتبة */
+function groupWords(n, idx) {
+  if (!n) return '';
+  if (idx === 0) return basicWords(n);
+  var sc = AR.scales[idx - 1];
+  if (n === 1) return sc[0];
+  if (n === 2) return sc[1];
+  if (n >= 3 && n <= 10) return basicWords(n) + ' ' + sc[2];
+  return basicWords(n) + ' ' + sc[0];
+}
+
+/* رقم صحيح (كـ نص أرقام) بالحروف */
+function integerWords(digits) {
+  digits = String(digits).replace(/^0+(?=\d)/, '');
+  if (digits === '0' || digits === '') return '';
+  var groups = [];
+  for (var i = digits.length; i > 0; i -= 3) {
+    groups.push(digits.slice(Math.max(0, i - 3), i));
+  }
+  if (groups.length > AR.scales.length + 1) return null; /* أكبر من التريليونات */
+  var out = [];
+  for (var g = groups.length - 1; g >= 0; g--) {
+    var v = parseInt(groups[g], 10);
+    var w = groupWords(v, g);
+    if (w) out.push(w);
+  }
+  return out.join(' و');
+}
+
+/* 1 أو 2 أو 3..10 أو 11+ */
+function unitPhrase(words, n, one, two, few, many) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return words + ' ' + few;
+  if (n >= 11 && n % 100 >= 11) return words + ' ' + many;
+  if (n >= 11) return words + ' ' + many;
+  return words;
+}
+
+/* المبلغ كامل: جنيه + قرش */
+function tafqitAmount(poundsDigits, piastersDigits) {
+  var p = String(poundsDigits || '0').replace(/^0+(?=\d)/, '') || '0';
+  var c = String(piastersDigits || '0').replace(/^0+(?=\d)/, '') || '0';
+  var pNum = parseInt(p, 10);
+  var cNum = parseInt(c, 10);
+
+  var pWords = integerWords(p);
+  if (pWords === null) return null;
+
+  var poundPart = '';
+  var pr = pNum % 100;
+  if (pNum === 0) {
+    poundPart = '';
+  } else if (pNum === 1) {
+    poundPart = 'جنيه واحد';
+  } else if (pNum === 2) {
+    poundPart = 'جنيهين';
+  } else if (pr >= 3 && pr <= 10) {
+    poundPart = pWords + ' جنيهات';
+  } else if (pr >= 11) {
+    poundPart = pWords + ' جنيهًا';
+  } else {
+    poundPart = pWords + ' جنيه';
+  }
+
+  var piasterPart = '';
+  if (cNum === 0) {
+    piasterPart = '';
+  } else if (cNum === 1) {
+    piasterPart = 'قرش واحد';
+  } else if (cNum === 2) {
+    piasterPart = 'قرشين';
+  } else if (cNum >= 3 && cNum <= 10) {
+    piasterPart = integerWords(String(cNum)) + ' قروش';
+  } else {
+    piasterPart = integerWords(String(cNum)) + ' قرشًا';
+  }
+
+  if (!poundPart && !piasterPart) return 'صفر جنيه';
+  if (poundPart && piasterPart) return poundPart + ' و' + piasterPart;
+  return poundPart || piasterPart;
+}
+
+/* يقرا المدخل: أرقام عربي/إنجليزي، فواصل، كسور */
+function parseAmount(raw) {
+  var s = String(raw == null ? '' : raw).trim();
+  var map = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+              '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9' };
+  s = s.replace(/[٠-٩۰-۹]/g, function (ch) { return map[ch]; });
+  s = s.replace(/[٬،,\s_]/g, '').replace(/٫/g, '.');
+  if (s === '') return { ok: false, msg: 'اكتب المبلغ الأول' };
+  if (!/^\d*(\.\d*)?$/.test(s)) return { ok: false, msg: 'اكتب أرقام بس، من غير حروف' };
+  var parts = s.split('.');
+  var intPart = parts[0] || '0';
+  var decPart = parts.length > 1 ? parts[1] : '';
+  var truncated = decPart.length > 2;
+  decPart = (decPart + '00').slice(0, 2);
+  if (intPart.replace(/^0+/, '').length > 15) {
+    return { ok: false, msg: 'الرقم أكبر من اللي التطبيق بيقدر يكتبه (١٥ رقم)' };
+  }
+  return { ok: true, intPart: intPart.replace(/^0+(?=\d)/, ''), decPart: decPart, truncated: truncated };
+}
+/*==ENGINE-END==*/
+
+(function () {
+  var input = document.getElementById('amount');
+  var out = document.getElementById('out');
+  var figures = document.getElementById('figures');
+  var checkForm = document.getElementById('checkForm');
+  var toast = document.getElementById('toast');
+  var lastText = '';
+
+  function fmt(n) {
+    var parts = String(n).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function render() {
+    var parsed = parseAmount(input.value);
+    if (!parsed.ok) {
+      out.className = 'err';
+      out.textContent = parsed.msg;
+      figures.textContent = '';
+      lastText = '';
+      return;
+    }
+    var words = tafqitAmount(parsed.intPart, parsed.decPart);
+    if (words === null) {
+      out.className = 'err';
+      out.textContent = 'الرقم أكبر من اللي التطبيق بيقدر يكتبه';
+      figures.textContent = '';
+      lastText = '';
+      return;
+    }
+    out.className = '';
+    var text = checkForm.checked ? ('فقط ' + words + ' لا غير') : words;
+    out.textContent = text;
+    lastText = text;
+    figures.textContent = 'ج.م ' + fmt(parsed.intPart) + '.' + parsed.decPart +
+      (parsed.truncated ? ' (خدنا أول قرشين)' : '');
+  }
+
+  input.addEventListener('input', render);
+  checkForm.addEventListener('change', render);
+
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    input.value = b.getAttribute('data-v');
+    render();
+    input.focus();
+  });
+
+  document.getElementById('clear').addEventListener('click', function () {
+    input.value = '';
+    render();
+    input.focus();
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    if (!lastText) return;
+    var done = function () {
+      toast.classList.add('on');
+      setTimeout(function () { toast.classList.remove('on'); }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastText).then(done, fallback);
+    } else fallback();
+
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = lastText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) { /* ignore */ }
+      document.body.removeChild(ta);
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

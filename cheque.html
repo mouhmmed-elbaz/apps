@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طباعة شيكات</title>
+<meta name="description" content="اكتب بيانات الشيك واطبعه على مقاس A4 أو مقاس شيك بنكي، والمبلغ بالحروف بيتكتب لوحده. يشتغل أوفلاين بدون نت.">
+<meta name="theme-color" content="#0a0f1e">
+<style id="pageRule">@page{size:A4;margin:10mm}</style>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#0a0f1e; --card:#131c33; --card2:#182342; --line:#25324f;
+    --txt:#eef2ff; --muted:#9aa8c7; --accent:#4f8cff; --accent2:#22d3a5; --warn:#ffb020;
+    --r:18px;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    line-height:1.65; font-size:16px;
+    background-image:radial-gradient(900px 420px at 85% -10%,#1b2b57 0%,transparent 60%),radial-gradient(700px 400px at 5% 0%,#15314a 0%,transparent 55%);
+    background-repeat:no-repeat; min-height:100vh;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 16px 44px}
+  header.top{display:flex;align-items:center;gap:12px;padding:4px 0 16px}
+  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#4f8cff,#22d3a5);display:grid;place-items:center;flex:0 0 auto}
+  .logo svg{width:26px;height:26px}
+  .brand{font-weight:800;font-size:19px}
+  .brand span{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+  h1{font-size:clamp(22px,5.2vw,30px);line-height:1.3;margin:4px 0 14px;font-weight:800}
+  .layout{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:920px){.layout{grid-template-columns:390px minmax(0,1fr);align-items:start}}
+
+  .panel{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:14px}
+  .f{margin:0 0 11px}
+  .f:last-child{margin-bottom:0}
+  .f label{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin:0 2px 5px}
+  .f input,.f select,.f textarea{
+    width:100%; background:#0c1426; border:1px solid var(--line); color:var(--txt);
+    border-radius:11px; padding:10px 12px; font-size:15px; font-family:inherit;
+  }
+  .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,140,255,.16)}
+  .f textarea{resize:vertical;min-height:64px;font-size:14px;line-height:1.7}
+  .f.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .f.two > div{min-width:0}
+  .hintline{font-size:11.5px;color:#7c8aab;margin:4px 2px 0}
+  .actions{display:flex;gap:9px;margin:14px 0 0;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;border:1px solid transparent}
+  .btn.p{background:var(--accent);color:#fff;flex:1 1 150px}
+  .btn.s{background:#17203a;color:var(--txt);border-color:var(--line)}
+  .btn svg{width:17px;height:17px}
+
+  .previewArea{min-width:0}
+  .prevHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 8px;font-size:12.5px;color:var(--muted)}
+  .prevHead b{color:var(--txt)}
+  .paperWrap{overflow-x:auto;overflow-y:hidden;background:#0c1426;border:1px solid var(--line);border-radius:14px;padding:10px;-webkit-overflow-scrolling:touch}
+  .paperHolder{position:relative;width:100%;margin:0 auto}
+  .paper{
+    width:190mm; height:90mm; background:#fff; color:#0b0b0b;
+    border:0.3mm dashed #b9c2d6; border-radius:0;
+    padding:5mm 6mm; transform-origin:top right;
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",serif;
+    box-shadow:0 6px 24px rgba(0,0,0,.35);
+    display:flex; flex-direction:column;
+  }
+  body.mode-cheque .paper{width:200mm;height:90mm;border:0}
+  .p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6mm}
+  .p-bank{font-weight:800;font-size:4.6mm;letter-spacing:.1mm;line-height:1.25}
+  .p-bank small{display:block;font-weight:600;font-size:2.5mm;color:#5a5a5a;letter-spacing:0}
+  .p-no{font-size:2.9mm;color:#333;white-space:nowrap;text-align:left;line-height:1.5;flex:0 0 auto}
+  .p-no b{display:block;font-size:3.6mm;letter-spacing:.4mm;margin-top:.4mm}
+  .p-date{margin-top:1.6mm;font-size:3.1mm;color:#222;display:flex;align-items:center;gap:1.4mm}
+  .p-date .box{display:inline-block;min-width:11mm;border-bottom:.3mm solid #111;text-align:center;padding:0 .8mm;font-weight:700}
+  .p-pay{margin-top:3.4mm;font-size:3.5mm;display:flex;align-items:flex-end;gap:2mm}
+  .p-pay .val{flex:1 1 auto;border-bottom:.3mm solid #111;font-weight:700;font-size:4.1mm;padding:0 1mm 0.6mm;min-height:6mm;line-height:1.35}
+  .p-words{margin-top:2.6mm;font-size:2.9mm;color:#333}
+  .p-words .val{margin-top:1mm;border:.3mm solid #111;border-radius:1mm;min-height:9mm;padding:1.2mm 1.6mm;font-size:3.5mm;font-weight:700;line-height:1.5;color:#0b0b0b}
+  .p-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:4mm;margin-top:auto}
+  .p-amt{border:.45mm solid #111;border-radius:1.2mm;padding:1.2mm 3mm;min-width:44mm;text-align:center}
+  .p-amt .lb{display:block;font-size:2.3mm;color:#555;letter-spacing:.2mm}
+  .p-amt b{display:block;font-size:5.2mm;font-weight:800;letter-spacing:.4mm;direction:ltr;font-variant-numeric:tabular-nums}
+  .p-sign{text-align:center;font-size:2.8mm;color:#333;min-width:42mm}
+  .p-sign .ln{border-bottom:.3mm solid #111;height:7mm;margin-bottom:.8mm}
+  .p-sign b{font-size:3mm;font-weight:700;color:#111}
+  .p-foot{display:flex;justify-content:space-between;gap:4mm;margin-top:1.6mm;font-size:2.5mm;color:#4a4a4a}
+  .p-foot .memo{max-width:95mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .tips{margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 16px;font-size:13.5px;color:var(--muted)}
+  .tips b{color:var(--txt)}
+  .tips ul{margin:7px 0 0;padding-inline-start:18px}
+  .tips li{margin:4px 0}
+  footer{margin-top:24px;text-align:center;color:#6c7a99;font-size:12.5px;line-height:1.9}
+
+  @media print{
+    body{background:#fff!important;color:#000}
+    .noprint{display:none!important}
+    .wrap{max-width:none;padding:0;margin:0}
+    .layout{display:block}
+    .previewArea{min-width:0}
+    .paperWrap{overflow:visible;background:none;border:0;border-radius:0;padding:0}
+    .paperHolder{width:auto!important;height:auto!important;margin:0}
+    .paper{transform:none!important;box-shadow:none;margin:0}
+    body.mode-cheque .paper{border:0}
+  }
+</style>
+</head>
+<body class="mode-a4">
+<div class="wrap">
+
+  <header class="top noprint">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/><path d="M15 15h3"/></svg>
+    </div>
+    <div class="brand">طباعة شيكات<span>اكتب، شوف، اطبع</span></div>
+  </header>
+
+  <h1 class="noprint">اكتب الشيك واطبعه</h1>
+
+  <div class="layout">
+
+    <form class="panel noprint" id="form" autocomplete="off">
+      <div class="f">
+        <label for="bank">اسم البنك</label>
+        <input id="bank" value="البنك الأهلي المصري">
+      </div>
+      <div class="f">
+        <label for="branch">الفرع</label>
+        <input id="branch" value="الزقازيق">
+      </div>
+      <div class="f two">
+        <div>
+          <label for="chqno">رقم الشيك</label>
+          <input id="chqno" value="000123" inputmode="numeric">
+        </div>
+        <div>
+          <label for="date">التاريخ</label>
+          <input id="date" type="date">
+        </div>
+      </div>
+      <div class="f">
+        <label for="payee">اسم المستفيد</label>
+        <input id="payee" value="شركة النور للتوريدات">
+      </div>
+      <div class="f">
+        <label for="amount">المبلغ بالجنيه</label>
+        <input id="amount" value="17360.50" inputmode="decimal">
+        <p class="hintline" id="amountHint">القرش = أول رقمين بعد العلامة</p>
+      </div>
+      <div class="f">
+        <label for="words">المبلغ بالحروف <span style="color:#7c8aab;font-weight:600">(بيتكتب لوحده)</span></label>
+        <textarea id="words" rows="2"></textarea>
+        <p class="hintline"><a href="#" id="refreshWords" style="color:#9cc0ff">↻ رجّع النص التلقائي</a></p>
+      </div>
+      <div class="f two">
+        <div>
+          <label for="account">رقم الحساب</label>
+          <input id="account" value="1234 5678 9012" dir="ltr">
+        </div>
+        <div>
+          <label for="signer">اسم صاحب الشيك</label>
+          <input id="signer" value="محمد الباز">
+        </div>
+      </div>
+      <div class="f">
+        <label for="memo">البيان / مقابل</label>
+        <input id="memo" value="سداد مستحقات">
+      </div>
+      <div class="f">
+        <label for="size">مقاس الطباعة</label>
+        <select id="size">
+          <option value="a4">A4 — ورقة عادية</option>
+          <option value="cheque">شيك بنكي — ٢٠ × ٩ سم</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button class="btn p" id="printBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v5H7z"/></svg>
+          اطبع الشيك
+        </button>
+        <button class="btn s" id="resetBtn" type="button">امسح البيانات</button>
+      </div>
+    </form>
+
+    <div class="previewArea">
+      <div class="prevHead noprint"><span>معاينة الشيك · دوس عليها تكبّرها</span><b id="prevSize">A4</b></div>
+      <div class="paperWrap">
+        <div class="paperHolder" id="holder">
+          <div class="paper" id="paper">
+            <div class="p-top">
+              <div class="p-bank" id="pBank">البنك الأهلي المصري<small>فرع الزقازيق</small></div>
+              <div class="p-no">رقم الشيك<b id="pChq">000123</b></div>
+            </div>
+
+            <div class="p-date">التاريخ:
+              <span class="box" id="pD">21</span> /
+              <span class="box" id="pM">12</span> /
+              <span class="box" id="pY">2026</span>
+            </div>
+
+            <div class="p-pay">ادفعوا بموجب هذا الشيك لأمر: <span class="val" id="pPayee">شركة النور للتوريدات</span></div>
+
+            <div class="p-words">مبلغ:
+              <div class="val" id="pWords">سبعة عشر ألف وثلاثماية وستين جنيهًا وخمسون قرشًا لا غير</div>
+            </div>
+
+            <div class="p-bottom">
+              <div class="p-amt"><span class="lb">المبلغ رقمًا</span><b id="pAmt">17,360.50</b></div>
+              <div class="p-sign">
+                <div class="ln"></div>
+                <b id="pSigner">محمد الباز</b>
+              </div>
+            </div>
+
+            <div class="p-foot">
+              <span>ح/ <span id="pAcc" dir="ltr">1234 5678 9012</span></span>
+              <span class="memo" id="pMemo">البيان: سداد مستحقات</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips noprint">
+        <b>قبل الطباعة:</b>
+        <ul>
+          <li>اختار المقاس: <b>A4</b> لورقة عادية، أو <b>شيك بنكي</b> لو الورق اللي عندك مقاس ٢٠ × ٩ سم.</li>
+          <li>في نافذة الطباعة اقفل «الهوامش» (Margins: None) واقفل «الرأس والتذييل»، وخلي المقياس ١٠٠٪.</li>
+          <li>لو بتطبع على شيك جاهز من البنك، اطبع نسخة على ورقة بيضاء الأول وحطها فوق الشيك للتأكد من المكان.</li>
+          <li>المبلغ بالحروف بيتكتب لوحده — تقدر تعدله بايدك لو حبيت.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="noprint">
+    تطبيق من صنع الباز · يشتغل أوفلاين · مفيش تتبع ولا إعلانات<br>
+    بيانات الشيك بتفضل على جهازك ومش بتتبعت لأي حد.
+  </footer>
+</div>
+
+<script>
+/*==ENGINE-START==*/
+var AR = {
+  ones: ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'],
+  tens: ['', '', 'عشرين', 'ثلاثين', 'أربعين', 'خمسين', 'ستين', 'سبعين', 'ثمانين', 'تسعين'],
+  teens: ['عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'],
+  hundreds: ['', 'مية', 'ميتين', 'ثلاثماية', 'أربعمية', 'خمسمية', 'ستماية', 'سبعمية', 'ثمانمية', 'تسعمية'],
+  scales: [
+    ['ألف', 'ألفين', 'آلاف'],
+    ['مليون', 'مليونين', 'ملايين'],
+    ['مليار', 'مليارين', 'مليارات'],
+    ['تريليون', 'تريليونين', 'تريليونات']
+  ]
+};
+
+function basicWords(n) {
+  var parts = [];
+  var h = Math.floor(n / 100);
+  var r = n % 100;
+  if (h) parts.push(AR.hundreds[h]);
+  if (r) {
+    if (r < 10) parts.push(AR.ones[r]);
+    else if (r === 10) parts.push('عشرة');
+    else if (r < 20) parts.push(AR.teens[r - 10]);
+    else {
+      var t = Math.floor(r / 10), u = r % 10;
+      if (u) parts.push(AR.ones[u] + ' و' + AR.tens[t]);
+      else parts.push(AR.tens[t]);
+    }
+  }
+  return parts.join(' و');
+}
+
+function groupWords(n, idx) {
+  if (!n) return '';
+  if (idx === 0) return basicWords(n);
+  var sc = AR.scales[idx - 1];
+  if (n === 1) return sc[0];
+  if (n === 2) return sc[1];
+  if (n >= 3 && n <= 10) return basicWords(n) + ' ' + sc[2];
+  return basicWords(n) + ' ' + sc[0];
+}
+
+function integerWords(digits) {
+  digits = String(digits).replace(/^0+(?=\d)/, '');
+  if (digits === '0' || digits === '') return '';
+  var groups = [];
+  for (var i = digits.length; i > 0; i -= 3) {
+    groups.push(digits.slice(Math.max(0, i - 3), i));
+  }
+  if (groups.length > AR.scales.length + 1) return null;
+  var out = [];
+  for (var g = groups.length - 1; g >= 0; g--) {
+    var w = groupWords(parseInt(groups[g], 10), g);
+    if (w) out.push(w);
+  }
+  return out.join(' و');
+}
+
+function tafqitAmount(poundsDigits, piastersDigits) {
+  var p = String(poundsDigits || '0').replace(/^0+(?=\d)/, '') || '0';
+  var c = String(piastersDigits || '0').replace(/^0+(?=\d)/, '') || '0';
+  var pNum = parseInt(p, 10);
+  var cNum = parseInt(c, 10);
+  var pWords = integerWords(p);
+  if (pWords === null) return null;
+
+  var poundPart = '';
+  var pr = pNum % 100;
+  if (pNum === 0) {
+    poundPart = '';
+  } else if (pNum === 1) {
+    poundPart = 'جنيه واحد';
+  } else if (pNum === 2) {
+    poundPart = 'جنيهين';
+  } else if (pr >= 3 && pr <= 10) {
+    poundPart = pWords + ' جنيهات';
+  } else if (pr >= 11) {
+    poundPart = pWords + ' جنيهًا';
+  } else {
+    poundPart = pWords + ' جنيه';
+  }
+
+  var piasterPart = '';
+  if (cNum === 0) {
+    piasterPart = '';
+  } else if (cNum === 1) {
+    piasterPart = 'قرش واحد';
+  } else if (cNum === 2) {
+    piasterPart = 'قرشين';
+  } else if (cNum >= 3 && cNum <= 10) {
+    piasterPart = integerWords(String(cNum)) + ' قروش';
+  } else {
+    piasterPart = integerWords(String(cNum)) + ' قرشًا';
+  }
+
+  if (!poundPart && !piasterPart) return 'صفر جنيه';
+  if (poundPart && piasterPart) return poundPart + ' و' + piasterPart;
+  return poundPart || piasterPart;
+}
+
+function parseAmount(raw) {
+  var s = String(raw == null ? '' : raw).trim();
+  var map = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+              '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9' };
+  s = s.replace(/[٠-٩۰-۹]/g, function (ch) { return map[ch]; });
+  s = s.replace(/[٬،,\s_]/g, '').replace(/٫/g, '.');
+  if (s === '') return { ok: false, msg: 'اكتب المبلغ الأول' };
+  if (!/^\d*(\.\d*)?$/.test(s)) return { ok: false, msg: 'اكتب أرقام بس، من غير حروف' };
+  var parts = s.split('.');
+  var intPart = parts[0] || '0';
+  var decPart = parts.length > 1 ? parts[1] : '';
+  var truncated = decPart.length > 2;
+  decPart = (decPart + '00').slice(0, 2);
+  if (intPart.replace(/^0+/, '').length > 15) {
+    return { ok: false, msg: 'الرقم أكبر من اللي التطبيق بيقدر يكتبه (١٥ رقم)' };
+  }
+  return { ok: true, intPart: intPart.replace(/^0+(?=\d)/, ''), decPart: decPart, truncated: truncated };
+}
+/*==ENGINE-END==*/
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var autoWords = true;
+  var zoomed = false;
+
+  var F = {
+    bank: $('bank'), branch: $('branch'), chqno: $('chqno'), date: $('date'), payee: $('payee'),
+    amount: $('amount'), words: $('words'), account: $('account'),
+    signer: $('signer'), memo: $('memo'), size: $('size')
+  };
+  var P = {
+    bank: $('pBank'), chq: $('pChq'), d: $('pD'), m: $('pM'), y: $('pY'),
+    payee: $('pPayee'), words: $('pWords'), amt: $('pAmt'), signer: $('pSigner'),
+    acc: $('pAcc'), memo: $('pMemo')
+  };
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtAmount(intPart, decPart) {
+    return String(intPart).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + decPart;
+  }
+
+  function setDate() {
+    var v = F.date.value;
+    var d;
+    if (v && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+      var bits = v.split('-');
+      d = new Date(Number(bits[0]), Number(bits[1]) - 1, Number(bits[2]));
+    } else {
+      d = new Date();
+    }
+    P.d.textContent = pad2(d.getDate());
+    P.m.textContent = pad2(d.getMonth() + 1);
+    P.y.textContent = String(d.getFullYear());
+  }
+
+  function computeWords() {
+    var parsed = parseAmount(F.amount.value);
+    if (!parsed.ok) {
+      F.words.value = parsed.msg;
+      P.words.textContent = '—';
+      P.amt.textContent = '—';
+      return;
+    }
+    var w = tafqitAmount(parsed.intPart, parsed.decPart);
+    if (w === null) {
+      F.words.value = 'الرقم أكبر من اللي التطبيق بيقدر يكتبه';
+      P.words.textContent = F.words.value;
+      P.amt.textContent = '—';
+      return;
+    }
+    var text = 'فقط ' + w + ' لا غير';
+    if (autoWords) F.words.value = text;
+    P.words.textContent = (F.words.value || text);
+    P.amt.textContent = fmtAmount(parsed.intPart, parsed.decPart);
+    $('amountHint').textContent = parsed.truncated
+      ? 'خدنا أول قرشين بس (الجنيه = ١٠٠ قرش)'
+      : 'القرش = أول رقمين بعد العلامة';
+  }
+
+  function sync() {
+    P.bank.innerHTML = '';
+    P.bank.appendChild(document.createTextNode(F.bank.value || '—'));
+    if (F.branch.value) {
+      var sub = document.createElement('small');
+      sub.textContent = 'فرع ' + F.branch.value;
+      P.bank.appendChild(sub);
+    }
+
+    P.chq.textContent = F.chqno.value || '—';
+    P.payee.textContent = F.payee.value || '—';
+    P.signer.textContent = F.signer.value || '';
+    P.acc.textContent = F.account.value || '—';
+    P.memo.textContent = 'البيان: ' + (F.memo.value || '—');
+    setDate();
+    computeWords();
+  }
+
+  function setMode() {
+    var cheque = F.size.value === 'cheque';
+    document.body.classList.toggle('mode-cheque', cheque);
+    document.body.classList.toggle('mode-a4', !cheque);
+    $('pageRule').textContent = cheque
+      ? '@page{size:200mm 90mm;margin:0}'
+      : '@page{size:A4;margin:10mm}';
+    $('prevSize').textContent = cheque ? 'شيك ٢٠ × ٩ سم' : 'A4';
+    fit();
+  }
+
+  function fit() {
+    var paper = $('paper');
+    var holder = $('holder');
+    var wrapW = holder.clientWidth;
+    var pw = paper.offsetWidth || 718;
+    var ph = paper.offsetHeight || 333;
+    var s = zoomed ? 1 : Math.min(1, wrapW / pw);
+    paper.style.transform = 'scale(' + s + ')';
+    holder.style.height = Math.ceil(ph * s) + 'px';
+    holder.style.width = Math.ceil(pw * s) + 'px';
+    paper.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
+  }
+
+  Object.keys(F).forEach(function (k) {
+    if (k === 'size') return;
+    F[k].addEventListener('input', sync);
+    F[k].addEventListener('change', sync);
+  });
+  F.size.addEventListener('change', setMode);
+
+  F.words.addEventListener('input', function () {
+    autoWords = false;
+    P.words.textContent = F.words.value;
+  });
+
+  $('refreshWords').addEventListener('click', function (e) {
+    e.preventDefault();
+    autoWords = true;
+    computeWords();
+  });
+
+  $('printBtn').addEventListener('click', function () { window.print(); });
+
+  $('resetBtn').addEventListener('click', function () {
+    F.bank.value = '';
+    F.branch.value = '';
+    F.chqno.value = '';
+    F.payee.value = '';
+    F.amount.value = '';
+    F.words.value = '';
+    F.account.value = '';
+    F.signer.value = '';
+    F.memo.value = '';
+    autoWords = true;
+    sync();
+  });
+
+  document.querySelector('.paperWrap').addEventListener('click', function () {
+    zoomed = !zoomed;
+    fit();
+  });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+
+  /* تاريخ النهاردة كقيمة افتراضية */
+  var today = new Date();
+  F.date.value = today.getFullYear() + '-' + pad2(today.getMonth() + 1) + '-' + pad2(today.getDate());
+
+  sync();
+  setMode();
+  setTimeout(fit, 60);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
